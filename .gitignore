@@ -1,0 +1,18 @@
+# Python venvを無視
+.venv/
+venv/
+
+# Jupyter等のキャッシュ
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS一時ファイル
+.DS_Store
+Thumbs.db
+
+# dataフォルダの中身を無視（フォルダ自体は残す）
+data/*
+!data/.gitkeep
