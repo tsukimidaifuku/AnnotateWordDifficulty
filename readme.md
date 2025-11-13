@@ -1,8 +1,8 @@
 # Annotate Word Difficulty / 単語難易度付与ツール
 
 ## Overview / 概要
-- **EN:** Scripts for calculating vocabulary difficulty scores using CEFR-style dictionaries, lemmatizing input terms, and exporting annotated CSVs plus visual/statistical summaries.
-- **JA:** CEFR形式の語彙データを用いて入力語の難易度スコアを算出し、CSV出力や統計・可視化を行うスクリプト群です。
+- **EN:** Scripts for calculating vocabulary difficulty scores using word difficulty dataset, lemmatizing input terms, and exporting annotated CSVs plus visual/statistical summaries.
+- **JA:** 任意の語彙難易度データを用いて入力語の難易度スコアを算出し、CSV出力や統計・可視化を行うスクリプト群です。
 
 ## Requirements / 必要環境
 - **EN:** Install dependencies with `pip install -r requirements.txt` (Python 3.9+ recommended).
@@ -15,8 +15,8 @@
 2. **Run the generator / スクリプトの実行**
    ```bash
    python scripts/generate_difficulty.py \
-     --vocab data/cefr_vocab.csv \
-     --terms data/lis.txt \
+     --vocab data/vocab.csv \
+     --terms data/terms.txt \
      --output out/difficulty.csv \
      --histogram-output out/difficulty_hist.png \
      --nan-output out/nan_terms.txt
@@ -28,5 +28,5 @@
    - **JA:** 実行すると難易度分布と統計情報がコンソールに表示され、難易度付きCSV、ヒストグラムPNG、NaNのままの語リストTXTが保存されます。
 
 ## Notes / 補足
-- **EN:** Install the requested spaCy model beforehand (e.g., `python -m spacy download en_core_web_sm`). GPU is optional; CPU runs are sufficient for moderate lists.
-- **JA:** 事前に必要なspaCyモデル（例: `python -m spacy download en_core_web_sm`）をダウンロードしてください。GPUは必須ではなく、中規模の語リストならCPUで十分です。
+- **EN:** Install the requested spaCy model beforehand (e.g., `python -m spacy download en_core_web_md`). GPU is optional; CPU runs are sufficient for moderate lists.
+- **JA:** 事前に必要なspaCyモデル（例: `python -m spacy download en_core_web_md`）をダウンロードしてください。GPUは必須ではなく、中規模の語リストならCPUで十分です。
